@@ -1,0 +1,3 @@
+export MVCAM_SDK_PATH=/home/cognitron/gitHub_Repos/hik_camera/simulator
+export SIMCAM_VIDEO_PATH="/home/cognitron/Downloads/Video_20260223225631370_w1280_h1024_pBayerGB8_f51.raw"
+python run_dev.py
