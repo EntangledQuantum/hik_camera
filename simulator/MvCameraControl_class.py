@@ -192,6 +192,20 @@ class MVCC_INTVALUE(Structure):
     ]
 
 
+class MVCC_FLOATVALUE(Structure):
+    """Float value structure used by MV_CC_GetFloatValue.
+
+    Matches the real SDK's MVCC_FLOATVALUE so that plc_camera.py can
+    read GenICam float nodes (ResultingFrameRate, AcquisitionFrameRate, etc.).
+    """
+    _fields_ = [
+        ("fCurValue", ctypes.c_float),
+        ("fMax", ctypes.c_float),
+        ("fMin", ctypes.c_float),
+        ("nReserved", c_uint * 4),
+    ]
+
+
 class MV_FRAME_OUT(Structure):
     """Frame output structure — passed to MV_CC_GetImageBuffer."""
     _fields_ = [
@@ -471,7 +485,15 @@ class MvCamera:
         return MV_OK
 
     def MV_CC_GetFloatValue(self, key, value):
-        """No-op."""
+        """Return simulated float GenICam values.
+
+        Populates the MVCC_FLOATVALUE struct for keys that plc_camera.py
+        queries: ResultingFrameRate and AcquisitionFrameRate.
+        """
+        if key in ("ResultingFrameRate", "AcquisitionFrameRate"):
+            value.fCurValue = _sim_state.fps
+            value.fMax = 500.0
+            value.fMin = 1.0
         return MV_OK
 
     def MV_CC_GetStringValue(self, key, value):
